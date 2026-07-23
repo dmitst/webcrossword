@@ -1,0 +1,25 @@
+{
+  "name": "webcrossword-crossword",
+  "version": "1.0.0",
+  "description": "Interactive crossword puzzle generator and solver for language learning",
+  "type": "module",
+  "main": "dist/index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000 --directory ../..",
+    "start": "npm run dev"
+  },
+  "keywords": [
+    "crossword",
+    "puzzle",
+    "language-learning",
+    "education",
+    "generator"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dmitst/webcrossword",
+    "directory": "projects/crossword"
+  }
+}
