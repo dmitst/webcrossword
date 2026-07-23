@@ -1,94 +1,105 @@
-# WebCrossword
+# WebCrossword - Monorepo
 
-An interactive web-based crossword puzzle and flashcard application for language learning.
+A suite of interactive web-based language learning applications featuring crossword puzzles and flashcards.
 
-## Features
+## 📦 Projects
 
-- **Crossword Puzzles**: Generate and solve crossword puzzles from custom word lists
-- **Flashcards**: Practice with interactive flashcard mode
-- **Difficulty Levels**: Support for A1-B1 German language levels
-- **Custom Dictionaries**: Upload your own word lists
-- **Progress Tracking**: Mark cards as easy, hard, or forgotten
+This monorepo contains two independent applications:
 
-## Project Structure
+### [Crossword Puzzle](./projects/crossword)
+Interactive crossword puzzle generator and solver for language learning.
+- **Location**: `projects/crossword`
+- **Start**: `npm start` in the crossword directory
+- **URL**: `http://localhost:8000/projects/crossword/dist`
+
+### [Flashcards](./projects/flashcards)
+Interactive flashcard application with vocabulary tracking.
+- **Location**: `projects/flashcards`
+- **Start**: `npm start` in the flashcards directory
+- **URL**: `http://localhost:8000/projects/flashcards/dist`
+
+## 📂 Structure
 
 ```
 webcrossword/
-├── src/
-│   ├── js/              # JavaScript source files
-│   ├── css/             # Stylesheets
-│   ├── assets/
-│   │   └── images/      # SVG icons and graphics
-│   └── data/            # Dictionary and data files
-├── dist/                # Distribution (entry point: index.html)
-├── package.json         # Project metadata and scripts
-└── README.md           # This file
+├── projects/
+│   ├── crossword/
+│   │   ├── src/
+│   │   ├── dist/
+│   │   ├── package.json
+│   │   └── README.md
+│   ├── flashcards/
+│   │   ├── src/
+│   │   ├── dist/
+│   │   ├── package.json
+│   │   └── README.md
+│   └── shared/
+│       ├── data/          # Shared dictionary files
+│       └── images/        # Shared UI icons
+├── .gitignore
+└── README.md
 ```
 
-## Getting Started
+## 🚀 Quick Start
 
-### Prerequisites
-
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-- Python 3 (for local server)
-
-### Installation
-
-1. Clone the repository:
+### Start Crossword
 ```bash
-git clone https://github.com/dmitst/webcrossword.git
-cd webcrossword
-```
-
-2. Start a local development server:
-```bash
+cd projects/crossword
 npm start
-# or
-python3 -m http.server 8000 --directory .
+# Visit http://localhost:8000/projects/crossword/dist
 ```
 
-3. Open your browser and navigate to: `http://localhost:8000/dist`
-
-## Usage
-
-### Crossword Mode
-- Select or upload a dictionary
-- Adjust grid size (10-20)
-- Choose word reuse strategy
-- Click on cells to fill in answers
-- Use toolbar buttons for hints and solutions
-
-### Flashcard Mode
-- Load a dictionary
-- View cards and flip to see answers
-- Mark cards as easy/hard/forgotten
-- Track your progress
-
-### Dictionary Management
-- **Pre-loaded Dictionaries**: Telc "Auf Jeden Fall" and "Einfach Gut" series
-- **Custom Upload**: Upload your own .txt files with words/phrases
-- **Download**: Export your current dictionary
-
-## File Format
-
-Dictionary files should be plain text files (.txt) with one word or phrase per line:
-```
-Wort
-Phrase
-another word
+### Start Flashcards
+```bash
+cd projects/flashcards
+npm start
+# Visit http://localhost:8000/projects/flashcards/dist
 ```
 
-## Technologies
+## 📚 Shared Resources
+
+Both projects share:
+- **Dictionary Data**: Pre-loaded word lists in `/projects/shared/data`
+  - Telc "Auf Jeden Fall" series (A1-A2)
+  - Telc "Einfach Gut" series (A1-A2)
+  - Custom dictionaries (A1, A2, B1, etc.)
+- **Icons**: UI assets in `/projects/shared/images`
+
+## 🎯 Features
+
+### Crossword
+- Automatic puzzle generation
+- Interactive solving grid
+- Hints and solutions
+- Customizable grid size (10-20)
+- Word reuse strategies
+- Support for A1-B1 difficulty levels
+
+### Flashcards
+- Interactive card flipping
+- Difficulty tracking (Easy/Hard/Forgotten)
+- Face/Back side selection
+- Progress monitoring
+- Support for A1-B1 difficulty levels
+
+## 🛠️ Technologies
 
 - **Frontend**: Vanilla JavaScript (ES6+)
 - **Styling**: CSS3
 - **Icons**: SVG
-- **Data Format**: Plain text
+- **Data**: Plain text files
+- **Server**: Python HTTP server (for development)
 
-## License
+## 📄 License
 
 MIT
 
-## Contributing
+## 👥 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions welcome! Please feel free to submit a Pull Request.
+
+---
+
+For project-specific details, see:
+- [Crossword README](./projects/crossword/README.md)
+- [Flashcards README](./projects/flashcards/README.md)

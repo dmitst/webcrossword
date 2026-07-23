@@ -1,0 +1,25 @@
+{
+  "name": "webcrossword-flashcards",
+  "version": "1.0.0",
+  "description": "Interactive flashcard application for vocabulary and language learning",
+  "type": "module",
+  "main": "dist/index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000 --directory ../..",
+    "start": "npm run dev"
+  },
+  "keywords": [
+    "flashcards",
+    "spaced-repetition",
+    "vocabulary",
+    "language-learning",
+    "education"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dmitst/webcrossword",
+    "directory": "projects/flashcards"
+  }
+}
