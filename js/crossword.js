@@ -1,28 +1,32 @@
+const HARD_SKIP = 20;
+const keyParser = "parseAsWord"; // for webcommon 
+
 class Crossword {
-    constructor(size, dict, thesaurus, reuse) {        
+    constructor(size, dict, thesaurus, reuse) {
         this.size = size;
-        this.dict = dict;
-        this.thesaurus = thesaurus;
         this.reuse = reuse;
         this.currentPosition = -1;
         this.currentHorizontal = true;
         this.lettersToGo = 0;
-        this.clues = new Map(); // clueId : word
-        this.clues = new Map(); // clueId : word
         this.boxes = [];
-        this.generateGrid();
-        const words = CrosswordGenerator.generateCrossword(size, dict);
-        this.generateClues(words);
+        this.dict = dict;
+        
+        const words = CrosswordGenerator.generateCrossword(size, dict); // generates crossword; removes words from the dict
+        this.dictReusePosition = dict.length;
+        
         // push the used words back to the end of the dictionary
-        if(reuse != 'none') {
-            this.dictFrom = dict.length;
-            for (let i = 0; i != words.length; ++i) {
+        if(reuse !== 'none') {
+            for (let i = 0; i !== words.length; ++i) {
                 dict.push(words[i].text);
             }
         }
 
-        document.getElementById("leftwords").innerHTML = `${dict.length} words left`;
+        this.generateGrid();
+        this.generateClues(words);
+        
         document.getElementById("backclue").onclick = () => this.switchClues(false);
+
+        Crossword.updateWordsLeft();
         Crossword.addToolbarKeys(this);
         Crossword.createKeyboardPopup(this);
         Crossword.setKeyHandler(this);
@@ -79,12 +83,13 @@ class Crossword {
 
         for (let i = 0; i < this.size * this.size; i++) {
             const cell = document.createElement('div');
-            cell.id = i;
+            cell.id = ""+i;
             cell.appendChild(document.createTextNode(' '));
             cell.className = 'cell blank';
             grid.appendChild(cell);
 
-            this.boxes.push({ isBlank: true, isGuessed: false, isSelected: false, isHinted: false, isFocused: false, value: ' ', answer: ' ', horizontalWord: undefined, verticalWord: undefined, });
+            this.boxes.push({ isBlank: true, isGuessed: false, isSelected: false, isHinted: false, isFocused: false,
+              value: ' ', answer: ' ', horizontalWord: undefined, verticalWord: undefined, });
         }
     }
 
@@ -92,7 +97,7 @@ class Crossword {
         document.getElementById('horclues').innerHTML = '';
         document.getElementById('verclues').innerHTML = '';
 
-        for (let i = 0; i != words.length; i++) {
+        for (let i = 0; i !== words.length; i++) {
             Crossword.addClue(words[i]);
             Crossword.addClueIdx(words[i].position, words[i].index);
             this.fillBox(words[i]);
@@ -106,8 +111,8 @@ class Crossword {
     switchClues(on) {
         const cross = document.querySelector('.crosstile');
         const clues = document.querySelector('.clues');
-        if(window.getComputedStyle(cross, null).display == 'none'
-                || window.getComputedStyle(clues, null).display == 'none') {
+        if(window.getComputedStyle(cross, null).display === 'none'
+                || window.getComputedStyle(clues, null).display === 'none') {
             if(on) {
                 cross.style.display = 'none';
                 clues.style.display = 'block';
@@ -158,7 +163,7 @@ class Crossword {
 
     fillBox(word) {
         const crossword = this;
-        for(let i = 0; i != word.text.length; ++i) {
+        for(let i = 0; i !== word.text.length; ++i) {
             const pos = this.advance(word.position, i, word.isHorizontal);
             const box = this.boxes[pos];
             if(box.isBlank) {
@@ -198,17 +203,17 @@ class Crossword {
 
     focusAndSelect(pos, hor) {
         const box = this.boxes[pos];
-        if (box == undefined) {
+        if (box === undefined) {
             console.log(`No box at pos ${pos}`);//FIXME
         } else if(!box.isBlank) {
-            const hadFocus = this.currentPosition == pos;
+            const hadFocus = this.currentPosition === pos;
             this.focus(false);
             this.selectWord(false);
             this.currentPosition = pos;
             if(hadFocus) {
                 this.currentHorizontal = !this.currentHorizontal;
             }
-            if(hor != undefined) {
+            if(hor !== undefined) {
                 this.currentHorizontal = hor;
             }
             this.selectWord(true);
@@ -229,13 +234,13 @@ class Crossword {
                 this.focusAndSelect(this.currentPosition - this.size);
                 break;
             case 'ArrowLeft':
-                if(this.currentPosition % this.size != 0) {
+                if(this.currentPosition % this.size !== 0) {
                     this.focusAndSelect(this.currentPosition - 1);
                 }
                 break;
             case 'ArrowRight':
                 const nextPos = this.currentPosition + 1;
-                if(nextPos % this.size != 0) {
+                if(nextPos % this.size !== 0) {
                     this.focusAndSelect(nextPos);
                 }
                 break;
@@ -276,16 +281,16 @@ class Crossword {
     }
 
     checkAndMarkGuessedWord(word) {
-        for(let i = 0; i != word.text.length; ++i) {
+        for(let i = 0; i !== word.text.length; ++i) {
             const pos = this.advance(word.position, i, word.isHorizontal);
             const box = this.boxes[pos];
-            if(box.value != box.answer) {
+            if(box.value !== box.answer) {
                 return;
             }
         }
 
-        let hinted = false; 
-        for(let i = 0; i != word.text.length; ++i) {
+        let hinted = false;
+        for(let i = 0; i !== word.text.length; ++i) {
             const pos = this.advance(word.position, i, word.isHorizontal);
             const box = this.boxes[pos];
             if(!box.isGuessed && !box.isHinted) {
@@ -296,11 +301,12 @@ class Crossword {
             this.drawBox(pos);
         }
         // remove word from dict if it's not failed
-        if(!hinted && this.reuse == 'failed') {
-            for (let i = this.dictFrom; i != dict.length; ++i) {
-                if(dict[i] == word.text) {
-                    dict[i] = dict[dict.length - 1];
-                    dict.pop();
+        if(!hinted && this.reuse === 'failed') {
+            for (let i = this.dictReusePosition; i !== this.dict.length; ++i) {
+                if(this.dict[i] === word.text) {
+                    this.dict[i] = this.dict[this.dict.length - 1];
+                    this.dict.pop();
+                    Crossword.updateWordsLeft();
                     break;
                 }
             }
@@ -318,14 +324,14 @@ class Crossword {
         do {
             pos = this.advance(pos, delta, this.currentHorizontal);
             box = this.boxes[pos];
-        } while(pos != -1 && !box.isBlank && (box.isGuessed || box.isHinted));
-        if(pos != -1 && !box.isBlank) {
+        } while(pos !== -1 && !box.isBlank && (box.isGuessed || box.isHinted));
+        if(pos !== -1 && !box.isBlank) {
             this.focusAndSelect(pos);
         }
     }
 
     solveCrossword() {
-        for(let i = 0; i != this.boxes.length; ++i) {
+        for(let i = 0; i !== this.boxes.length; ++i) {
             const box = this.boxes[i];
             if(!box.isBlank && !box.isGuessed && !box.isHinted) {
                 box.isHinted = true;
@@ -361,12 +367,12 @@ class Crossword {
     processKeyPress(event) {
         const ch = event.key.toLowerCase();
         if (!event.ctrlKey && !event.metaKey) {
-            if(ch.length == 1) {
+            if(ch.length === 1) {
                 if(ch >='a' && ch <= 'z') {
                     this.writeLetterAndAdvancePos(ch, false);
                 } else if(ch >='0' && ch <= '5') {
                     this.processSpecialKey(ch);
-                } else if(ch == '=') {
+                } else if(ch === '=') {
                     this.solveCrossword();
                 }
             } else {
@@ -376,7 +382,7 @@ class Crossword {
     }
 
     focus(turnOn) {
-        if(this.currentPosition != -1) {
+        if(this.currentPosition !== -1) {
             const box = this.boxes[this.currentPosition];
             box.isFocused = turnOn;
             this.drawBox(this.currentPosition);
@@ -384,10 +390,10 @@ class Crossword {
     }
 
     selectWord(turnOn) {
-        if(this.currentPosition != -1) {
+        if(this.currentPosition !== -1) {
             const word = this.getWord();
             if(word) {
-                for(let i = 0; i != word.text.length; ++i) {
+                for(let i = 0; i !== word.text.length; ++i) {
                     const pos = this.advance(word.position, i, word.isHorizontal);
                     const box = this.boxes[pos];
                     box.isSelected = turnOn;
@@ -402,7 +408,7 @@ class Crossword {
     }
 
     getWord() {
-        if(this.currentPosition != -1) {
+        if(this.currentPosition !== -1) {
             const box = this.boxes[this.currentPosition];
             const word = this.currentHorizontal ? (box.horizontalWord ? box.horizontalWord : box.verticalWord) :
                 (box.verticalWord ? box.verticalWord : box.horizontalWord);
@@ -440,9 +446,9 @@ class Crossword {
 
     static getTextNode(node) {
         const children = node.childNodes;
-        for (let i = 0; i != children.length; i++) {
+        for (let i = 0; i !== children.length; i++) {
             let item = children[i];
-            if(item.nodeType == 3) {
+            if(item.nodeType === 3) {
                 return item;
             }
         }
@@ -525,7 +531,7 @@ class Crossword {
     showKeyboardPopup() {
         let popup = document.querySelector('.keyboard-popup');
         if (popup) {
-            popup.style.display = popup.style.display == "block" ? "none" : "block";
+            popup.style.display = popup.style.display === "block" ? "none" : "block";
             this.moveKeyboardPopup();
         }
     }
@@ -533,7 +539,7 @@ class Crossword {
     moveKeyboardPopup() {
         const pad = 5;
         const popup = document.querySelector('.keyboard-popup');
-        if(!popup || popup.style.display != 'block' || this.currentPosition == -1) {
+        if(!popup || popup.style.display !== 'block' || this.currentPosition === -1) {
             return;
         }
         const popupRect = popup.getBoundingClientRect();
@@ -565,7 +571,35 @@ class Crossword {
         popup.style.left = `${x}px`;
     }
 
-    buttonPressed(key) {
-        console.log(`Key pressed: ${key}`);
+    static updateWordsLeft() {
+        document.getElementById("leftwords").innerHTML = `${deck.length}/${thesaurus.size}`;
     }
 }
+
+
+function generateCrossword() {
+    const size = parseInt(document.getElementById('gridSize').value);
+    const reuse = document.getElementById("reuse").value;
+    crossword = new Crossword(size, deck, thesaurus, reuse);
+    storeDictionary();
+}
+
+function showCrossword() {
+    Crossword.updateWordsLeft();
+}
+
+
+function initializeCrossword() {
+    const extension = document.getElementById("submenu");
+    for (const child of extension.querySelectorAll(":scope > div")) {
+        document.querySelector(".menu-button-slot").append(child);
+    }
+    document.getElementById('bgen').addEventListener("click", generateCrossword);
+    document.getElementById('bmenu').addEventListener("click", showMenu);
+    //document.getElementById('bmenu2').addEventListener("click", showMenu);
+    
+    generateCrossword();
+}
+
+window.addEventListener("webcommon:loaded", initializeCrossword, { once: true });
+window.addEventListener("webcommon:showGame", showCrossword, { once: false });

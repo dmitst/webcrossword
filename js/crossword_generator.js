@@ -1,12 +1,11 @@
 class CrosswordGenerator {
     // main function to create a crossword
-    // returns array of words sorted by word index where word is
-    //  {
-    //      index - sequential number of word for clues
-    //      position - position of the word first letter in the crossword
-    //      directionHorizontal
-    //      text - the word itself
-    //  }
+    // returns array of structures sorted by word index where each record is
+    //  { index, position, isHorizontal, text }
+    //  index - sequential number of word for clues
+    //  position - position of the word first letter in the crossword
+    //  isHorizontal - true for horizontal, false for vertical
+    //  text - the word
     static generateCrossword(size, dict) {
         const generator = new CrosswordGenerator(size, dict);
         return generator.generate();
@@ -46,7 +45,7 @@ class CrosswordGenerator {
            verticalAvailable: true,
 
            isEmpty() {
-               return this.value == ' ';
+               return this.value === ' ';
            },
 
            isAvailable(directionHorizontal) {
@@ -92,7 +91,7 @@ class CrosswordGenerator {
         for (const range of ranges) {
             const wordPos = this.advance(pos, range.start, directionHorizontal);
             const wordIdx = this.findWord(wordPos, range.len, directionHorizontal);
-            if (wordIdx != -1) {
+            if (wordIdx !== -1) {
                 this.placeWord(wordPos, directionHorizontal, wordIdx);
                 return;
             }
@@ -125,7 +124,7 @@ class CrosswordGenerator {
             pos = this.advance(pos, sign, directionHorizontal);
             relativePos += sign;
         }
-        return relativePos == 0 ? 0 : relativePos - sign;
+        return relativePos === 0 ? 0 : relativePos - sign;
     }
 
     static getRanges(minPos, maxPos) {
@@ -151,9 +150,9 @@ class CrosswordGenerator {
     }
 
     findWord(pos, len, directionHorizontal) {
-        for (let i = 0; i != this.dict.length; ++i) {
+        for (let i = 0; i !== this.dict.length; ++i) {
             const word = this.dict[i];
-            if (word.length == len && this.tryPlaceWord(pos, directionHorizontal, word)) {
+            if (word.length === len && this.tryPlaceWord(pos, directionHorizontal, word)) {
                 return i;
             }
         }
@@ -165,7 +164,7 @@ class CrosswordGenerator {
         this.getCell(this.advance(pos, -1, directionHorizontal)).disable();
         this.getCell(this.advance(pos, word.length, directionHorizontal)).disable();
 
-        for (let i = 0; i != word.length; ++i) {
+        for (let i = 0; i !== word.length; ++i) {
             const curPos = this.advance(pos, i, directionHorizontal);
             const cell = this.getCell(curPos);
             cell.value = word.charAt(i);
@@ -186,7 +185,7 @@ class CrosswordGenerator {
             return false;
         }
 
-        for (let i = 0; i != word.length; ++i) {
+        for (let i = 0; i !== word.length; ++i) {
             const curPos = this.advance(pos, i, directionHorizontal);
             const cell = this.getCell(curPos);
             if (cell.isEmpty()) {
@@ -214,9 +213,9 @@ class CrosswordGenerator {
         this.words.sort(function(a, b) {return a.position - b.position;});
         let idx = 0;
         let last = -1;
-        for(let i = 0; i != this.words.length; ++i) {
+        for(let i = 0; i !== this.words.length; ++i) {
             const word = this.words[i];
-            if(word.position == last) {
+            if(word.position === last) {
                 word.index = idx;
             } else {
                 word.index = ++idx;

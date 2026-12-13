@@ -1,87 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Crossword Puzzle</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="crossword_generator.js"></script>
-    <script src="crossword.js"></script>
-    <script src="scripts.js"></script>
+    <link rel="stylesheet" href="css/crossword.css">
+    <script src="js/crossword_generator.js"></script>
+    <script src="js/crossword.js"></script>
     <style>
         input[type="file"] {
             display: none;
         }
     </style>
 </head>
+
 <body>
-<div class="container">
-    <header>
-        Crossword Puzzle
-    </header>
-    <main>
-        <div class="menu">
-            <div class="button" id="games">⇵</div>
-            <div class="button" id="bupload"><!--<label><input id="bupload" type="file"><img class="btn" src="upload.svg"></label>-->⬆Upload</div>
-            <div class="button"><a id="savelink" href="" download="thesaurus.txt">⬇Download<!-- <img id="bdownload" class="btn" src="download.svg">--></a></div>
-            <div class="button" id="bclean"><!--<input id="bclean" type="image" class="btn" src="clean.svg">-->❌Clean</div>
-            <div class="button" id="brecycle"><!--<input id="brecycle" type="image" class="btn" src="recycle.svg">-->♻Recycle</div> 
-            <div><label>Upload from site</label>
-                <select id="selectdict">
-                <option value=""></option>
-                <option value="telc_aef_a11.txt">Telc "Auf Jeden Fall" A1.1</option>
-                <option value="telc_aef_a12.txt">Telc "Auf Jeden Fall" A1.2</option>
-                <option value="telc_aef_a21.txt">Telc "Auf Jeden Fall" A2.1</option>
-                <option value="telc_aef_a22.txt">Telc "Auf Jeden Fall" A2.2"</option>
-                <option value="telc_eg_a11.txt">Telc "Einfach Gut" A1.1</option>
-                <option value="telc_eg_a12.txt">Telc "Einfach Gut" A1.2</option>
-                <option value="telc_eg_a21.txt">Telc "Einfach Gut" A2.1</option>
-                <option value="telc_eg_a22.txt">Telc "Einfach Gut" A2.2</option>
-                <option value="dict_ab1.txt">Custom dict A and B levels</option>
+    <div id="localExtension" hidden>
+        <div id="submenu" hidden>
+            <div>Field size:</div>
+            <div class="menuItem"><input type="range" id="gridSize" min="10" max="20" value="13" step="1"  class="menuItem"></div>
+            <div><label>Reuse words</label></div>
+            <div>
+                <select id="reuse" class="menuItem">
+                    <option value="failed">Failed</option>
+                    <option value="none">Never</option>
+                    <option value="all">Always</option>
                 </select>
             </div>
-
-            <div>Dictionary:&nbsp;<label id="sizecol">0/0</label></div>
-
-            <div class="cardsonly"><label><input type="radio" name="cardside" value="face">face</label>
-            <label><input type="radio" name="cardside" value="back" checked="checked">back</label></div>
-
-            <div class="crossonly">Field:<input type="range" id="gridSize" min="10" max="20" value="13" step="1"></div>
-
-            <div class="crossonly"><label>Reuse words</label></div>
-            <div class="crossonly">
-                <label><input type="radio" name="reuse" value="all">All</label><br>
-                <label><input type="radio" name="reuse" value="failed" checked="checked">Failed</label><br>
-                <label><input type="radio" name="reuse" value="none">None</label>
-            </div>
-               
-            <div style="grid-column: span 2; text-align: left;">
-                <span id="bcross" class="button crossonly">↩Back to crosswrord</span>
-                <span id="bcards" class="button cardsonly">↩Back to flashcards</span>
-<!--
-                <input id="bcross" type="image" class="btn crossonly" src="crossword.svg">
-                <input id="bcards" type="image" class="btn cardsonly" src="card.svg">
--->
-            </div>
         </div>
-        <div class="cardstile">
-            <div class="card" id="card">
-                <div class="cardhdr" id="cardnum">cards 0/0</div>
-                <div class="cardtext" id="cardface">Load a file to begin</div>
-                <div class="cardtext" id="cardback">Load a file to begin</div>
-            </div>
-            <div class="toolbar2">
-            <div class="btn" id="reverse"><img src="reverse.svg"></div>
-            <div class="btn" id="easy"><img src="easy.svg"></div>
-            <div class="btn" id="hard"><img src="hard.svg"></div>
-            <div class="btn" id="forget"><img src="forget.svg"></div>
-            <div class="btn" id="bmenu2"><img src="menubig.svg"></div>
-            </div>
-        </div>
+
         <div class="crosstile">
-            <div class="crossword">
-                <!-- Grid will be generated here -->
-            </div>
+            <div class="crossword"><!-- Grid will be generated here --></div>
 
             <div class="toolbar" id="toolbar">
                 <div class="cell help" id="b5">Ü</div>
@@ -90,17 +40,15 @@
                 <div class="cell help" id="b2">Ö</div>
                 <div class="cell help" id="b1">É</div>
                 <div class="cell space"></div>
-                <div class="cell help" id="solve"><img src="solve.svg"></div>
-                <div class="cell help" id="hint"><img src="hint.svg"></div>
-                <div class="cell help" id="kbd"><img src="kbd.svg"></div>
-                <div class="cell help" id="bgen"><img src="generate.svg"></div>
-                <div class="cell help btn" id="bmenu"><img src="menu.svg"></div>
+                <div class="cell help" id="solve"><img src="https://dmitst.github.io/webcommon/img/approve.svg"></div>
+                <div class="cell help" id="hint"><img src="https://dmitst.github.io/webcommon/img/hint.svg"></div>
+                <div class="cell help" id="kbd"><img src="https://dmitst.github.io/webcommon/img/kbd.svg"></div>
+                <div class="cell help" id="bgen"><img src="https://dmitst.github.io/webcommon/img/grid.svg"></div>
+                <div class="cell help btn" id="bmenu"><img src="https://dmitst.github.io/webcommon/img/menu.svg"></div>
                 <p id="leftwords">0/0</p>
             </div>
 
-            <div id="currentClue">
-            <!-- here comes the current clue-->
-            </div>
+            <div id="currentClue"><!-- here comes the current clue--></div>
         </div>
 
         <div class="clues">
@@ -118,8 +66,9 @@
                 </div>
             </div>
             <div id="backclue" class="button">Back to crossword<!--<img src="generate.svg">--></div>
-        </div>
-    </main>
-</div>
+
+    </div>
+    <script src="https://dmitst.github.io/webcommon/js/loader.js"></script>
 </body>
+
 </html>
